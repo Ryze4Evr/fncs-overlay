@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+button{
+font-size:25px;
+padding:15px;
+margin:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+h1{
+color:#c084fc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ryze4Evr FNCS Control</h1>
+
+<button onclick="addPoints(1)">
++1 Elim
+</button>
+
+<br>
+
+<button onclick="addPoints(5)">
++5 Placement
+</button>
+
+<br>
+
+<button onclick="addPoints(15)">
++15 Victory Royale
+</button>
+
+<br>
+
+<button onclick="nextMatch()">
+Next Match
+</button>
+
+<br>
+
+<button onclick="resetScore()">
+Reset
+</button>
+
+
+<script>
+
+let points = 0;
+let match = 1;
+
+
+function addPoints(amount){
+points += amount;
+localStorage.setItem("points", points);
+}
+
+
+function nextMatch(){
+match++;
+localStorage.setItem("match", match);
+}
+
+
+function resetScore(){
+points=0;
+match=1;
+localStorage.clear();
+}
+
+</script>
+
+</body>
+</html>
