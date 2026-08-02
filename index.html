@@ -1,38 +1,145 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <style>
-body {
-  margin: 0;
-  background: transparent;
-  color: white;
-  font-family: Arial;
+
+body{
+margin:0;
+background:transparent;
+font-family:Arial, Helvetica, sans-serif;
+overflow:hidden;
 }
 
-.box {
-  margin: 50px;
-  padding: 25px;
-  background: black;
-  border: 3px solid purple;
-  border-radius: 15px;
-  width: 300px;
-  text-align: center;
+.box{
+position:absolute;
+top:50px;
+left:50px;
+width:350px;
+padding:25px;
+
+background:#111827ee;
+border:3px solid #7c3aed;
+border-radius:20px;
+
+color:white;
+text-align:center;
 }
 
-.points {
-  font-size: 70px;
-  color: yellow;
+.title{
+font-size:18px;
+color:#c084fc;
+letter-spacing:3px;
 }
+
+.name{
+font-size:38px;
+font-weight:bold;
+}
+
+.points{
+font-size:80px;
+font-weight:900;
+color:#ffd700;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+font-size:25px;
+margin-top:15px;
+}
+
+.pop{
+animation:pop .4s;
+}
+
+@keyframes pop{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
 </style>
+
 </head>
 
 <body>
 
+
 <div class="box">
-<h1>FNCS OVERLAY</h1>
-<div class="points">0</div>
-<p>Ryze4Evr</p>
+
+<div class="title">
+GRAND FINALS
 </div>
+
+<div class="name">
+Ryze4Evr
+</div>
+
+<div id="points" class="points">
+0
+</div>
+
+
+<div class="row">
+<span>Elims</span>
+<span id="elims">0</span>
+</div>
+
+
+<div class="row">
+<span>Match</span>
+<span id="match">1/10</span>
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let oldPoints = 0;
+
+
+function update(){
+
+let points =
+Number(localStorage.getItem("points")) || 0;
+
+let match =
+Number(localStorage.getItem("match")) || 1;
+
+
+document.getElementById("points").innerHTML = points;
+
+document.getElementById("match").innerHTML =
+match + "/10";
+
+
+if(points != oldPoints){
+
+let box=document.getElementById("points");
+
+box.classList.add("pop");
+
+setTimeout(()=>{
+box.classList.remove("pop");
+},400);
+
+oldPoints=points;
+
+}
+
+}
+
+
+setInterval(update,500);
+
+
+</script>
+
 
 </body>
 </html>
