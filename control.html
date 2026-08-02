@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
+<title>Ryze4Evr FNCS Control</title>
+
 <style>
 body{
-font-family:Arial;
 background:#111;
 color:white;
+font-family:Arial;
 text-align:center;
 }
 
@@ -13,71 +15,116 @@ button{
 font-size:25px;
 padding:15px;
 margin:10px;
-border-radius:10px;
+border-radius:12px;
 cursor:pointer;
 }
-
-h1{
-color:#c084fc;
-}
 </style>
+
 </head>
 
 <body>
 
-<h1>Ryze4Evr FNCS Control</h1>
+<h1>🏆 Ryze4Evr FNCS Control</h1>
 
-<button onclick="addPoints(1)">
-+1 Elim
-</button>
+<button onclick="addElim()">+1 Elim</button>
 
 <br>
 
-<button onclick="addPoints(5)">
-+5 Placement
-</button>
+<button onclick="addPoints(5)">+5 Placement</button>
 
 <br>
 
-<button onclick="addPoints(15)">
-+15 Victory Royale
-</button>
+<button onclick="addPoints(15)">+15 Victory Royale</button>
 
 <br>
 
-<button onclick="nextMatch()">
-Next Match
-</button>
+<button onclick="nextMatch()">Next Match</button>
 
 <br>
 
-<button onclick="resetScore()">
-Reset
-</button>
+<button onclick="resetScore()">Reset</button>
 
 
-<script>
+<script type="module">
 
-let points = 0;
-let match = 1;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
-function addPoints(amount){
-points += amount;
-localStorage.setItem("points", points);
+const firebaseConfig = {
+
+databaseURL:
+"https://ryze4evr-fncs-9ee34-default-rtdb.firebaseio.com/"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+
+async function updateData(change){
+
+let snap = await get(ref(db,"score"));
+
+let data = snap.val() || {
+points:0,
+elims:0,
+match:1
+};
+
+data.points += change;
+
+await set(ref(db,"score"),data);
+
 }
 
 
-function nextMatch(){
-match++;
-localStorage.setItem("match", match);
+window.addPoints = function(amount){
+updateData(amount);
 }
 
 
-function resetScore(){
-points=0;
-match=1;
-localStorage.clear();
+window.addElim = async function(){
+
+let snap = await get(ref(db,"score"));
+
+let data=snap.val() || {
+points:0,
+elims:0,
+match:1
+};
+
+data.points +=1;
+data.elims +=1;
+
+set(ref(db,"score"),data);
+
+}
+
+
+window.nextMatch = async function(){
+
+let snap=await get(ref(db,"score"));
+
+let data=snap.val();
+
+data.match +=1;
+
+set(ref(db,"score"),data);
+
+}
+
+
+window.resetScore=function(){
+
+set(ref(db,"score"),{
+points:0,
+elims:0,
+match:1
+});
+
 }
 
 </script>
