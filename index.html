@@ -15,7 +15,7 @@ overflow:hidden;
 position:absolute;
 top:50px;
 left:50px;
-width:350px;
+width:360px;
 padding:25px;
 
 background:#111827ee;
@@ -50,19 +50,10 @@ font-size:25px;
 margin-top:15px;
 }
 
-.pop{
-animation:pop .4s;
-}
-
-@keyframes pop{
-0%{transform:scale(1)}
-50%{transform:scale(1.2)}
-100%{transform:scale(1)}
-}
-
 </style>
 
 </head>
+
 
 <body>
 
@@ -70,7 +61,7 @@ animation:pop .4s;
 <div class="box">
 
 <div class="title">
-GRAND FINALS
+FNCS GRAND FINALS
 </div>
 
 <div class="name">
@@ -97,45 +88,49 @@ Ryze4Evr
 </div>
 
 
-<script>
+
+<script type="module">
+
+import { initializeApp } 
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getDatabase, ref, onValue } 
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
-let oldPoints = 0;
+const firebaseConfig = {
+
+databaseURL:
+"https://ryze4evr-fncs-9ee34-default-rtdb.firebaseio.com/"
+
+};
 
 
-function update(){
+const app = initializeApp(firebaseConfig);
 
-let points =
-Number(localStorage.getItem("points")) || 0;
-
-let match =
-Number(localStorage.getItem("match")) || 1;
+const db = getDatabase(app);
 
 
-document.getElementById("points").innerHTML = points;
-
-document.getElementById("match").innerHTML =
-match + "/10";
+const scoreRef = ref(db,"score");
 
 
-if(points != oldPoints){
+onValue(scoreRef,(snapshot)=>{
 
-let box=document.getElementById("points");
+let data=snapshot.val();
 
-box.classList.add("pop");
 
-setTimeout(()=>{
-box.classList.remove("pop");
-},400);
+if(data){
 
-oldPoints=points;
+document.getElementById("points").innerHTML=data.points;
+
+document.getElementById("elims").innerHTML=data.elims;
+
+document.getElementById("match").innerHTML=
+data.match + "/10";
 
 }
 
-}
-
-
-setInterval(update,500);
+});
 
 
 </script>
